@@ -93,6 +93,12 @@ addEnv: []
 # - name: KEY
 #   value: VALUE
 
+networkInventory:
+  ## @param networkInventory.enabled Include Services, Ingresses and HTTPRoutes in Parquet summaries across all namespaces.
+  # This can expose internal hostnames, service selectors and routing relationships.
+  # Independent of networkCollection, which controls traffic monitoring.
+  enabled: false
+
 networkCollection:
   ## @param networkCollection.enabled enable network agent to collect networking data
   enabled: false

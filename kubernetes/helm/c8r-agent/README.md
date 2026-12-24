@@ -50,6 +50,22 @@ helm upgrade --install c8r-agent -n cloudchipr --create-namespace cloudchipr/c8r
   --set-string "config.c8r_cloud_account=<REPLACE_WITH_CLOUD_ACCOUNT>"
 ```
 
+### Optional network inventory
+
+Network inventory is off by default. To include Services, Ingresses and HTTPRoutes
+from all namespaces in Parquet summaries, set the following in `values.yaml`.
+
+```yaml
+networkInventory:
+  enabled: true
+```
+
+This sends internal hostnames, service selectors and routing relationships to
+Cloudchipr. The chart sets `C8R_REPORT_NETWORK_INVENTORY` on the agent and grants
+the required list permissions. Summary reporting must also be enabled.
+Traffic monitoring (`networkCollection.enabled`) is independent and does not
+enable inventory. It retains its own Service list and watch permissions.
+
 To uninstall the chart:
 
 ```bash
@@ -97,6 +113,7 @@ kubectl delete namespace cloudchipr
 | `priorityClassName`                                                | Name of an existing PriorityClass to assign to pods. The chart does not create the PriorityClass.                                                    | `""`                   |
 | `addEnvFrom`                                                       | Add envFrom to the container.                                                                                                                        | `[]`                   |
 | `addEnv`                                                           | Add env to the container.                                                                                                                            | `[]`                   |
+| `networkInventory.enabled`                                         | Include Services, Ingresses and HTTPRoutes in Parquet summaries across all namespaces.                                                                | `false`                |
 | `networkCollection.enabled`                                        | enable network agent to collect networking data                                                                                                      | `false`                |
 | `networkCollection.server.enableMetrics`                           | enable metrics port and add prometheus scrape annotations to service                                                                                 | `false`                |
 | `networkCollection.server.resources.requests.cpu`                  | cpu request for network agent container                                                                                                              | `100m`                 |

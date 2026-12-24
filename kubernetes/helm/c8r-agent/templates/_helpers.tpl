@@ -80,6 +80,12 @@ Allow the release namespace to be overridden for multi-namespace deployment in c
 {{- end }}
 {{- end }}
 
+{{/* Older releases can lack this key on upgrades with --reuse-values. */}}
+{{- define "..networkInventoryEnabled" -}}
+{{- $inventory := .Values.networkInventory | default dict -}}
+{{- eq (toString $inventory.enabled) "true" -}}
+{{- end -}}
+
 {{- define "..createSecret" -}}
 {{- if or .Values.config.c8r_cluster_name .Values.config.c8r_cloud_account .Values.config.c8r_api_key .Values.config.c8r_cluster_id -}}
 {{- "true" }}
