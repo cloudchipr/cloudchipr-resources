@@ -52,16 +52,18 @@ helm upgrade --install c8r-agent -n cloudchipr --create-namespace cloudchipr/c8r
 
 ### Optional network inventory
 
-Network inventory is off by default. To include Services, Ingresses and HTTPRoutes
-from all namespaces in Parquet summaries, set the following in `values.yaml`.
+Network inventory is off by default. If you turn it on, Cloudchipr receives
+service names, addresses, and details about how requests reach your services.
+
+To turn it on, add the following to `values.yaml`.
 
 ```yaml
 networkInventory:
   enabled: true
 ```
 
-This sends internal hostnames, service selectors and routing relationships to
-Cloudchipr. The chart sets `C8R_REPORT_NETWORK_INVENTORY` on the agent and grants
+The agent includes Services, Ingresses and HTTPRoutes from all namespaces in
+Parquet summaries. The chart sets `C8R_REPORT_NETWORK_INVENTORY` and grants
 the required list permissions. Summary reporting must also be enabled.
 Traffic monitoring (`networkCollection.enabled`) is independent and does not
 enable inventory. It retains its own Service list and watch permissions.

@@ -95,7 +95,8 @@ addEnv: []
 
 networkInventory:
   ## @param networkInventory.enabled Include Services, Ingresses and HTTPRoutes in Parquet summaries across all namespaces.
-  # This can expose internal hostnames, service selectors and routing relationships.
+  # Off by default. If you turn this on, Cloudchipr receives service names,
+  # addresses, and details about how requests reach your services.
   # Independent of networkCollection, which controls traffic monitoring.
   enabled: false
 
